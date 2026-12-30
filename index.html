@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04060D">
+<title>Tiha Noć</title>
+<link rel="preload" href="fonts/cormorant.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" aria-label="Tiha Noć"></canvas>
+
+  <header id="top">
+    <div id="lvlTag"><span id="lvlNum">Nivo 1</span><span id="lvlName">Tiha ulica</span></div>
+    <button id="soundBtn" type="button" aria-pressed="false">Zvuk: ISKLJ</button>
+  </header>
+
+  <div id="caption">
+    <p id="capTitle"></p>
+    <p id="capHint"></p>
+  </div>
+
+  <nav id="levels" aria-label="Izbor nivoa">
+    <button type="button" data-lvl="1" aria-label="Nivo 1">1</button>
+    <button type="button" data-lvl="2" aria-label="Nivo 2">2</button>
+    <button type="button" data-lvl="3" aria-label="Nivo 3">3</button>
+    <button type="button" data-lvl="4" aria-label="Nivo 4">4</button>
+    <button type="button" data-lvl="5" aria-label="Nivo 5">5</button>
+  </nav>
+
+  <div id="intro" class="overlay">
+    <div class="introInner">
+      <div class="moonMark" aria-hidden="true"></div>
+      <h1>Tiha Noć</h1>
+      <div class="rule"></div>
+      <p class="sub">Pet tihih nivoa za lagano uspavljivanje</p>
+      <button id="startBtn" type="button">Počni polako</button>
+      <p class="tiny">Bez tajmera, bez žurbe. Samo dodiruj.</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="introInner">
+      <p class="whisper">Laku noć, Ana</p>
+      <button id="againBtn" type="button">Igraj ponovo</button>
+    </div>
+  </div>
+
+  <div id="fade"></div>
+</div>
+<script src="game.js?v=1"></script>
+</body>
+</html>

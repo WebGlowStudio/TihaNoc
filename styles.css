@@ -1,0 +1,40 @@
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant.woff2?v=1") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fonts/nunito.woff2?v=1") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#04060D;color:#8D99AE;font-family:"Nunito",sans-serif;overscroll-behavior:none}
+body{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+button{font-family:"Nunito",sans-serif;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+#stage{position:relative;width:100%;height:100%;max-width:430px;overflow:hidden;background:#04060D;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (min-width:700px) and (min-height:600px){
+  #stage{height:min(100vh - 40px, 900px);width:auto;aspect-ratio:390/844;max-width:none;border-radius:28px;box-shadow:0 0 0 1px rgba(141,153,174,.08),0 30px 90px rgba(0,0,0,.8)}
+}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(14px + env(safe-area-inset-top)) 16px 0;pointer-events:none;z-index:3;transition:opacity 1.2s}
+#lvlTag{display:flex;flex-direction:column;gap:1px}
+#lvlNum{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(141,153,174,.55)}
+#lvlName{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:rgba(200,162,106,.8);letter-spacing:.02em}
+#soundBtn{pointer-events:auto;font-size:11px;letter-spacing:.12em;color:rgba(141,153,174,.7);border:1px solid rgba(141,153,174,.18);border-radius:999px;padding:7px 12px;background:rgba(8,13,26,.55)}
+#soundBtn[aria-pressed="true"]{color:rgba(200,162,106,.85);border-color:rgba(200,162,106,.3)}
+#caption{position:absolute;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;z-index:3;padding:0 24px;transition:opacity 1.4s}
+#capTitle{margin:0;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;color:rgba(200,162,106,.82);letter-spacing:.03em;transition:opacity 1s}
+#capHint{margin:4px 0 0;font-size:13px;letter-spacing:.04em;color:rgba(141,153,174,.6);transition:opacity 1s}
+#levels{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px;z-index:4;transition:opacity 1.2s}
+#levels button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(141,153,174,.16);color:rgba(141,153,174,.55);font-size:14px;background:rgba(8,13,26,.5)}
+#levels button.active{border-color:rgba(200,162,106,.45);color:rgba(200,162,106,.9);box-shadow:0 0 14px rgba(200,162,106,.12)}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%, #0B1122 0%, #060914 55%, #04060D 100%);transition:opacity 1.6s ease}
+.overlay.hidden{opacity:0;pointer-events:none}
+.introInner{text-align:center;padding:0 30px;display:flex;flex-direction:column;align-items:center}
+.moonMark{width:54px;height:54px;border-radius:50%;box-shadow:inset -14px -4px 0 0 rgba(141,153,174,.55);margin-bottom:26px;transform:rotate(-20deg);opacity:.8}
+h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:58px;letter-spacing:.06em;color:rgba(200,162,106,.88)}
+.rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,162,106,.5),transparent);margin:14px 0 16px}
+.sub{margin:0 0 38px;font-family:"Cormorant Garamond",serif;font-style:normal;font-size:20px;color:rgba(141,153,174,.75)}
+#startBtn{font-size:15px;letter-spacing:.14em;color:rgba(200,162,106,.9);border:1px solid rgba(200,162,106,.35);border-radius:999px;padding:13px 34px;background:rgba(200,162,106,.05)}
+.tiny{margin:22px 0 0;font-size:12px;color:rgba(141,153,174,.45);letter-spacing:.05em}
+#end{background:#020307;z-index:6}
+.whisper{margin:0 0 60px;font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:400;letter-spacing:.05em;color:rgba(200,162,106,.55);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:.95}}
+#againBtn{font-size:13px;letter-spacing:.14em;color:rgba(141,153,174,.5);border:1px solid rgba(141,153,174,.16);border-radius:999px;padding:11px 26px}
+#fade{position:absolute;inset:0;background:#020307;opacity:0;pointer-events:none;z-index:7;transition:opacity 1.3s ease}
+#stage.intro #top,#stage.intro #caption,#stage.intro #levels{opacity:0;pointer-events:none}
+#stage.intro #soundBtn{pointer-events:none}
+#stage.ended #top,#stage.ended #caption,#stage.ended #levels{opacity:0;pointer-events:none}
